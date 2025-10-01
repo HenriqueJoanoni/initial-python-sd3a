@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <h1>Registrants</h1>
+    {% if not registrants %}
+        <p>No registrants found.</p>
+    {% endif %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Registrant name</th>
+                <th>Registrant sport</th>
+            </tr>
+        </thead>
+        <tbody>
+             {% for registrant in registrants %}
+                <tr>
+                    <td>{{ registrant[1] }}</td>
+                    <td>{{ registrant[2] }}</td>
+                    <td>
+                        <form action="/deregister" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="{{ registrant[0] }}">
+                            <button type="submit" value="deregister">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/" style="text-decoration: none">Go back to registration page</a>
+{% endblock %}
